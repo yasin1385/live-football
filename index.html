@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>نتایج زنده فوتبال | پنل فارسی</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {margin:0;font-family:Tahoma,sans-serif;background:#0b2a1a;color:#eafff3}
+    header {background:#1e7f4f;padding:15px;text-align:center;font-size:22px;font-weight:bold}
+    nav {display:flex;background:#145c38}
+    nav button {flex:1;padding:12px;background:none;border:none;color:#fff;font-size:15px;cursor:pointer}
+    nav button:hover {background:#1e7f4f}
+    .container {padding:15px}
+    .card {background:#163d2a;border-radius:12px;padding:15px;margin-bottom:12px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+    table {width:100%;border-collapse:collapse}
+    th,td {padding:10px;text-align:center;border-bottom:1px solid #2f6f4f}
+    th {background:#1e7f4f}
+    .team {display:flex;align-items:center;gap:8px;justify-content:right}
+    .team img {width:24px;height:24px}
+    .hidden{display:none}
+    input,select {width:100%;padding:8px;margin:6px 0;border-radius:6px;border:none}
+    .admin {background:#10291c;border-radius:12px;padding:15px}
+  </style>
+</head>
+<body>
+
+<header>⚽ سامانه نتایج زنده فوتبال</header>
+
+<nav>
+  <button onclick="show('live')">زنده</button>
+  <button onclick="show('table')">جدول</button>
+  <button onclick="show('fixtures')">برنامه</button>
+  <button onclick="show('knockout')">حذفی</button>
+  <button onclick="show('admin')">پنل مدیریت</button>
+</nav>
+
+<div class="container">
+
+<div id="live" class="section">
+  <div class="card">
+    <div class="team"><img src="https://upload.wikimedia.org/wikipedia/fa/5/5e/Persepolis_FC_Logo.svg"> پرسپولیس 2 - 1 استقلال <span>⏱ 72'</span></div>
+  </div>
+</div>
+
+<div id="table" class="section hidden">
+  <div class="card">
+    <table>
+      <tr><th>#</th><th>تیم</th><th>بازی</th><th>امتیاز</th></tr>
+      <tr><td>1</td><td><div class="team"><img src="https://upload.wikimedia.org/wikipedia/fa/5/5e/Persepolis_FC_Logo.svg">پرسپولیس</div></td><td>20</td><td>45</td></tr>
+      <tr><td>2</td><td><div class="team"><img src="https://upload.wikimedia.org/wikipedia/fa/2/2e/Esteghlal_FC_Logo.svg">استقلال</div></td><td>20</td><td>40</td></tr>
+    </table>
+  </div>
+</div>
+
+<div id="fixtures" class="section hidden">
+  <div class="card">جمعه 18:00 — پرسپولیس 🆚 سپاهان</div>
+</div>
+
+<div id="knockout" class="section hidden">
+  <div class="card">نیمه‌نهایی: پرسپولیس 🆚 استقلال</div>
+</div>
+
+<div id="admin" class="section hidden">
+  <div class="admin">
+    <h3>پنل مدیریت فارسی (نمونه)</h3>
+    <input placeholder="نام تیم اول">
+    <input placeholder="نام تیم دوم">
+    <input placeholder="نتیجه (مثلاً 2-1)">
+    <button style="padding:10px;width:100%;background:#1e7f4f;border:none;border-radius:8px;color:#fff">ذخیره</button>
+    <p style="font-size:12px;opacity:.8">نسخه کامل با دیتابیس و ورود مدیر در مرحله بعد</p>
+  </div>
+</div>
+
+</div>
+
+<script>
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+</script>
+
+</body>
+</html>
